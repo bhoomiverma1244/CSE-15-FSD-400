@@ -1,18 +1,16 @@
 {
-  "name": "bhoomi",
+  "name": "cse-15-fsd-400",
   "version": "1.0.0",
-  "description": "i am bhoomi",
-  "license": "ISC",
-  "author": "bhoomi",
-  "type": "commonjs",
+  "description": "",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
   "dependencies": {
-    "express": "^5.2.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
+    "express": "^5.3.0"
   }
 }
