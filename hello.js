@@ -1,4 +1,3 @@
-//hello.js
 import { add } from "./maths.js";
 import { sub } from "./maths.js";
 
