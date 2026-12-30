@@ -1,6 +1,12 @@
 ﻿import http from 'http';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const PORT = 3000;
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const books = [
     { id: 1, title: 'The Alchemist', author: 'Paulo Coelho', status: 'Available' },
@@ -25,12 +31,25 @@ const server = http.createServer((req, res) => {
         res.end('<h1>About Library Book Management System</h1>');
     }
 
+    else if (req.method === 'GET' && req.url === '/home') {
+        const filePath = path.join(__dirname, 'public', 'index.html');
+
+        fs.readFile(filePath, 'utf8', (err, data) => {
+            if (err) {
+                res.writeHead(500, { 'Content-Type': 'text/plain' });
+                res.end('Error reading HTML file');
+                return;
+            }
+
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.end(data);
+        });
+    }
+
     else if (req.method === 'POST' && req.url === '/add-book') {
         let body = '';
 
-        req.on('data', chunk => {
-            body += chunk;
-        });
+        req.on('data', chunk => body += chunk);
 
         req.on('end', () => {
             try {
@@ -39,9 +58,7 @@ const server = http.createServer((req, res) => {
 
                 if (id === undefined || !title || !author || !status) {
                     res.writeHead(400, { 'Content-Type': 'application/json' });
-                    res.end(JSON.stringify({
-                        message: 'All fields are required'
-                    }));
+                    res.end(JSON.stringify({ message: 'All fields are required' }));
                     return;
                 }
 
@@ -52,12 +69,9 @@ const server = http.createServer((req, res) => {
                     message: 'Book added successfully',
                     book: newBook
                 }));
-
             } catch (error) {
                 res.writeHead(400, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({
-                    message: 'Invalid JSON data'
-                }));
+                res.end(JSON.stringify({ message: 'Invalid JSON data' }));
             }
         });
     }
