@@ -1,4 +1,5 @@
-﻿import express from 'express';
+﻿
+import express from 'express';
 
 const app = express();
 const PORT = 4000;
@@ -6,15 +7,35 @@ const PORT = 4000;
 app.use(express.json());
 
 let books = [
-    { id: 1, title: 'The Alchemist', author: 'Paulo Coelho', status: 'Available', category: 'Fiction' },
-    { id: 2, title: 'Harry Potter', author: 'J.K. Rowling', status: 'Issued', category: 'Fantasy' },
-    { id: 3, title: 'Atomic Habits', author: 'James Clear', status: 'Available', category: 'Self-help' }
+    {
+        id: 1,
+        title: 'The Alchemist',
+        author: 'Paulo Coelho',
+        status: 'Available',
+        category: 'Fiction'
+    },
+    {
+        id: 2,
+        title: 'Harry Potter',
+        author: 'J.K. Rowling',
+        status: 'Issued',
+        category: 'Fantasy'
+    },
+    {
+        id: 3,
+        title: 'Atomic Habits',
+        author: 'James Clear',
+        status: 'Available',
+        category: 'Self-help'
+    }
 ];
 
+// GET all books
 app.get('/books', (req, res) => {
     res.status(200).json(books);
 });
 
+// GET book by ID
 app.get('/books/:id', (req, res) => {
     const book = books.find(b => b.id === Number(req.params.id));
 
@@ -25,6 +46,7 @@ app.get('/books/:id', (req, res) => {
     res.status(200).json(book);
 });
 
+// POST add book
 app.post('/books', (req, res) => {
     const { id, title, author, status, category } = req.body;
 
@@ -36,7 +58,14 @@ app.post('/books', (req, res) => {
         return res.status(400).json({ message: 'Book ID already exists' });
     }
 
-    const newBook = { id: Number(id), title, author, status, category };
+    const newBook = {
+        id: Number(id),
+        title,
+        author,
+        status,
+        category
+    };
+
     books.push(newBook);
 
     res.status(201).json({
@@ -45,6 +74,7 @@ app.post('/books', (req, res) => {
     });
 });
 
+// PUT update book
 app.put('/books/:id', (req, res) => {
     const book = books.find(b => b.id === Number(req.params.id));
 
@@ -69,6 +99,23 @@ app.put('/books/:id', (req, res) => {
     });
 });
 
+// DELETE book
+app.delete('/books/:id', (req, res) => {
+    const index = books.findIndex(b => b.id === Number(req.params.id));
+
+    if (index === -1) {
+        return res.status(404).json({ message: 'Book not found' });
+    }
+
+    const deletedBook = books.splice(index, 1)[0];
+
+    res.status(200).json({
+        message: 'Book deleted successfully',
+        book: deletedBook
+    });
+});
+
+// Start server
 app.listen(PORT, () => {
     console.log(`Express Server running at http://localhost:${PORT}`);
 });
